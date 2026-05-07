@@ -1,0 +1,301 @@
+:root {
+    --background: #f6f7f9;
+    --surface: #ffffff;
+    --surface-muted: #eef1f4;
+    --text: #1c2b24;
+    --muted: #61706a;
+    --line: #d7e0dc;
+    --primary: #1e6b54;
+    --primary-dark: #164d3d;
+    --danger: #b33a3a;
+    --done: #356d8f;
+    --shadow: 0 12px 30px rgba(28, 43, 36, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+.app {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+    font-size: 2.2rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+.topbar input {
+    width: min(360px, 100%);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel,
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.panel {
+    padding: 22px;
+}
+
+.form,
+.task-form {
+    display: grid;
+    gap: 14px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+    padding: 0.7rem 0.8rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: 3px solid rgba(30, 107, 84, 0.14);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+#contactCount {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.contact-list {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-card {
+    padding: 20px;
+}
+
+.contact-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.contact-name {
+    margin-bottom: 4px;
+    font-size: 1.25rem;
+}
+
+.contact-company,
+.contact-email,
+.contact-note {
+    color: var(--muted);
+}
+
+.contact-email {
+    margin-bottom: 8px;
+}
+
+.contact-note {
+    margin-bottom: 18px;
+}
+
+.delete-button {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 0.55rem 0.8rem;
+}
+
+.delete-button:hover {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+.tasks {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.tasks h4 {
+    margin-bottom: 10px;
+}
+
+.task-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.task-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: var(--surface-muted);
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.task-title {
+    margin-bottom: 3px;
+    font-weight: 700;
+}
+
+.task-meta {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.status-open {
+    background: #fff1c2;
+    color: #765600;
+}
+
+.status-done {
+    background: #d9ebf5;
+    color: var(--done);
+}
+
+.done-button {
+    background: var(--done);
+    padding: 0.55rem 0.8rem;
+}
+
+.done-button:hover {
+    background: #28546f;
+}
+
+.done-button:disabled {
+    background: #a8b8c2;
+    cursor: default;
+}
+
+.task-form {
+    grid-template-columns: 1fr 150px 110px auto;
+}
+
+.empty-message {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    padding: 24px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .topbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCRM Follow-up Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">MiniCRM</p>
+                <h1>Follow-up Manager</h1>
+            </div>
+            <input id="searchInput" type="search" placeholder="Nach Name oder Firma suchen">
+        </header>
+
+        <section class="layout">
+            <section class="panel">
+                <h2>Kontakt hinzufügen</h2>
+                <form id="contactForm" class="form">
+                    <label>
+                        Name
+                        <input id="nameInput" type="text" required>
+                    </label>
+                    <label>
+                        Firma
+                        <input id="companyInput" type="text" required>
+                    </label>
+                    <label>
+                        E-Mail
+                        <input id="emailInput" type="email" required>
+                    </label>
+                    <label>
+                        Notiz
+                        <textarea id="noteInput" rows="4"></textarea>
+                    </label>
+                    <button type="submit">Kontakt speichern</button>
+                </form>
+            </section>
+
+            <section class="contacts-section">
+                <div class="section-heading">
+                    <h2>Kontakte</h2>
+                    <span id="contactCount">0 Kontakte</span>
+                </div>
+                <div id="contactList" class="contact-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <template id="contactTemplate">
+        <article class="contact-card">
+            <div class="contact-header">
+                <div>
+                    <h3 class="contact-name"></h3>
+                    <p class="contact-company"></p>
+                </div>
+                <button class="delete-button" type="button">Löschen</button>
+            </div>
+            <p class="contact-email"></p>
+            <p class="contact-note"></p>
+
+            <div class="tasks">
+                <h4>Follow-ups</h4>
+                <div class="task-list"></div>
+            </div>
+
+            <form class="task-form">
+                <input class="task-title-input" type="text" placeholder="Aufgabe" required>
+                <input class="task-date-input" type="date" required>
+                <select class="task-status-input">
+                    <option value="OPEN">OPEN</option>
+                    <option value="DONE">DONE</option>
+                </select>
+                <button type="submit">Aufgabe hinzufügen</button>
+            </form>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
